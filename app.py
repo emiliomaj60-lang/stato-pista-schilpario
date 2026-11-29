@@ -354,10 +354,6 @@ def ticker_admin():
         dati=dati
     )
 
-@app.route("/arena")
-def arena():
-
-    return render_template("arena.html")
 
 from flask import render_template
 import os
