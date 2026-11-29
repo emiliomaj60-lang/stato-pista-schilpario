@@ -372,18 +372,27 @@ def foto():
 
     immagini = []
 
-    for file in sorted(os.listdir(cartella)):
+    if os.path.exists(cartella):
 
-        if file.lower().endswith(
-            (".jpg", ".jpeg", ".png", ".webp")
+        for file in sorted(
+            os.listdir(cartella)
         ):
 
-            immagini.append(file)
+            if file.lower().endswith(
+                (
+                    ".jpg",
+                    ".jpeg",
+                    ".png",
+                    ".webp"
+                )
+            ):
+                immagini.append(file)
 
     return render_template(
         "foto.html",
         immagini=immagini
     )
+
 
 
 if __name__ == "__main__":
