@@ -354,6 +354,38 @@ def ticker_admin():
         dati=dati
     )
 
+@app.route("/arena")
+def arena():
+
+    return render_template("arena.html")
+
+from flask import render_template
+import os
+
+@app.route("/foto")
+def foto():
+
+    cartella = os.path.join(
+        app.static_folder,
+        "foto"
+    )
+
+    immagini = []
+
+    for file in sorted(os.listdir(cartella)):
+
+        if file.lower().endswith(
+            (".jpg", ".jpeg", ".png", ".webp")
+        ):
+
+            immagini.append(file)
+
+    return render_template(
+        "foto.html",
+        immagini=immagini
+    )
+
+
 if __name__ == "__main__":
 
     app.run(
