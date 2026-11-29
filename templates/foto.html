@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<style>
+
+html,
+body{
+
+    margin:0;
+    padding:0;
+
+    width:100%;
+    height:100%;
+
+    background:transparent;
+
+    overflow:hidden;
+}
+
+img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+
+    border-radius:10px;
+
+    box-shadow:0 0 20px rgba(0,0,0,.6);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img id="foto">
+
+<script>
+
+const immagini = [
+
+{% for img in immagini %}
+
+"/static/foto/{{ img }}",
+
+{% endfor %}
+
+];
+
+let indice = 0;
+
+const foto =
+    document.getElementById("foto");
+
+function cambiaFoto(){
+
+    if(immagini.length === 0)
+        return;
+
+    foto.src = immagini[indice];
+
+    indice++;
+
+    if(indice >= immagini.length){
+
+        indice = 0;
+    }
+}
+
+cambiaFoto();
+
+setInterval(
+    cambiaFoto,
+    5000
+);
+
+</script>
+
+</body>
+
+</html>
