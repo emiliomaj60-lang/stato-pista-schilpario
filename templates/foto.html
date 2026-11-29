@@ -33,11 +33,15 @@ body{
 
     opacity:0;
 
-    transition:opacity 1.5s ease;
-
     border-radius:10px;
 
     box-shadow:0 0 20px rgba(0,0,0,.6);
+
+    transform:scale(0.90);
+
+    transition:
+        opacity 1.5s ease,
+        transform 8s linear;
 }
 
 </style>
@@ -53,13 +57,15 @@ body{
 const immagini = [
 
 {% for img in immagini %}
+
 "/static/foto/{{ img }}",
+
 {% endfor %}
 
 ];
 
-const TEMPO_FOTO = 8000;      // 8 secondi
-const TEMPO_VUOTO = 25000;    // 25 secondi
+const TEMPO_FOTO = 8000;
+const TEMPO_VUOTO = 25000;
 
 let indice = 0;
 
@@ -73,7 +79,19 @@ function ciclo() {
 
     foto.src = immagini[indice];
 
-    foto.style.opacity = "1";
+    foto.style.opacity = "0";
+
+    foto.style.transform =
+        "scale(0.90)";
+
+    setTimeout(() => {
+
+        foto.style.opacity = "1";
+
+        foto.style.transform =
+            "scale(1.05)";
+
+    }, 100);
 
     setTimeout(() => {
 
