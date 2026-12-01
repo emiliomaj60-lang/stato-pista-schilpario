@@ -357,9 +357,9 @@ def ticker_admin():
 
 from flask import render_template
 import os
-
 import random
 import time
+
 
 @app.route("/foto")
 def foto():
@@ -370,20 +370,30 @@ def foto():
     )
 
     immagini = [
+
         f for f in os.listdir(cartella)
+
         if f.lower().endswith(
+
             (".jpg", ".jpeg", ".png", ".webp")
+
         )
+
     ]
 
     if not immagini:
+
         immagine = None
 
     else:
 
-        ciclo = int(time.time() / 5)
+        # ciclo di 4 secondi
+        ciclo = int(time.time() / 4)
 
-        if ciclo % 7 == 0:
+        # 4 secondi foto
+        # 40 secondi vuoto
+
+        if ciclo % 11 == 0:
 
             immagine = random.choice(
                 immagini
