@@ -65,7 +65,7 @@ const immagini = [
 ];
 
 const TEMPO_FOTO = 5000;
-const TEMPO_VUOTO = 5000;
+const TEMPO_VUOTO = 0;
 
 let indice = 0;
 
@@ -95,10 +95,7 @@ function ciclo() {
 
     setTimeout(() => {
 
-        foto.style.opacity = "0";
-
-        foto.style.transform =
-            "scale(0)";
+        foto.style.opacity = "1";
 
     }, TEMPO_FOTO);
 
