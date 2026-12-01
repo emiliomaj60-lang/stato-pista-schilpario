@@ -1,5 +1,5 @@
 {
-    "km": "12",
+    "km": "5",
     "temperatura_aria": "-2",
     "temperatura_neve": "-5",
 
@@ -11,10 +11,10 @@
     "ora_chiusura": "17:00",
 
     "modalita_pattinaggio": "AUTO",
-    "ora_apertura_pattinaggio": "09:00",
-    "ora_chiusura_pattinaggio": "17:00",
+    "ora_apertura_pattinaggio": "10:00",
+    "ora_chiusura_pattinaggio": "22:00",
 
-    "note": "Condizioni ottime",
+    "note": "Pista in fase di preparazione",
 
     "ticker": "",
     "ticker_bg": "#f39c12",
