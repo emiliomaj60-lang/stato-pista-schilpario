@@ -1,15 +1,74 @@
 <!DOCTYPE html>
 <html>
 
-<body style="margin:0">
+<head>
 
-<img
-src="/static/foto/LA_DISPENSA.png"
-style="
-width:100%;
-height:100%;
-object-fit:contain;">
+<meta charset="utf-8">
+
+<style>
+
+html,
+body{
+
+    margin:0;
+    padding:0;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+}
+
+#foto{
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img id="foto">
+
+<script>
+
+const immagini = [
+{% for img in immagini %}
+"/static/foto/{{ img }}",
+{% endfor %}
+];
+
+let indice = 0;
+
+const foto =
+    document.getElementById("foto");
+
+function cambiaFoto(){
+
+    foto.src = immagini[indice];
+
+    indice++;
+
+    if(indice >= immagini.length){
+
+        indice = 0;
+    }
+}
+
+cambiaFoto();
+
+setInterval(
+    cambiaFoto,
+    3000
+);
+
+</script>
 
 </body>
 
-</html>>
+</html>
