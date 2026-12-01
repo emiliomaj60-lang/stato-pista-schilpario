@@ -383,7 +383,7 @@ def foto():
 
         ciclo = int(time.time() / 5)
 
-        if ciclo % 2 == 0:
+        if ciclo % 7 == 0:
 
             immagine = random.choice(
                 immagini
