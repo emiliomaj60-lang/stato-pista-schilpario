@@ -1,11 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 
-<body style="margin:0">
+<head>
 
-<img
-src="https://web-production-950c02fe.up.railway.app/static/foto/fardelli_bosio.png"
-style="width:100%;height:100%;object-fit:contain;">
+<meta charset="utf-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<style>
+
+html,
+body{
+
+    margin:0;
+    padding:0;
+
+    width:100%;
+    height:100%;
+
+    background:transparent;
+
+    overflow:hidden;
+}
+
+#foto{
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+
+    opacity:1;
+
+    transition:opacity 1s ease;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img id="foto">
+
+<script>
+
+const immagini = [
+
+{% for img in immagini %}
+
+"/static/foto/{{ img }}",
+
+{% endfor %}
+
+];
+
+let indice = 0;
+
+const foto =
+    document.getElementById("foto");
+
+function cambiaFoto() {
+
+    if (immagini.length === 0)
+        return;
+
+    foto.style.opacity = "0";
+
+    setTimeout(() => {
+
+        foto.src = immagini[indice];
+
+        foto.style.opacity = "1";
+
+        indice++;
+
+        if (indice >= immagini.length) {
+
+            indice = 0;
+
+        }
+
+    }, 1000);
+}
+
+cambiaFoto();
+
+setInterval(
+    cambiaFoto,
+    5000
+);
+
+</script>
 
 </body>
 
