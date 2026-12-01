@@ -64,40 +64,17 @@ const immagini = [
 
 ];
 
-const TEMPO_FOTO = 5000;
-const TEMPO_VUOTO = 0;
-
 let indice = 0;
 
 const foto =
     document.getElementById("foto");
 
-function ciclo() {
+function cambiaFoto() {
 
     if (immagini.length === 0)
         return;
 
     foto.src = immagini[indice];
-
-    foto.style.opacity = "0";
-
-    foto.style.transform =
-        "scale(0)";
-
-    setTimeout(() => {
-
-        foto.style.opacity = "1";
-
-        foto.style.transform =
-            "scale(1)";
-
-    }, 100);
-
-    setTimeout(() => {
-
-        foto.style.opacity = "1";
-
-    }, TEMPO_FOTO);
 
     indice++;
 
@@ -106,14 +83,14 @@ function ciclo() {
         indice = 0;
 
     }
-
-    setTimeout(
-        ciclo,
-        TEMPO_FOTO + TEMPO_VUOTO
-    );
 }
 
-ciclo();
+cambiaFoto();
+
+setInterval(
+    cambiaFoto,
+    3000
+);
 
 </script>
 
