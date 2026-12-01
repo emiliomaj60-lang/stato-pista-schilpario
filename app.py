@@ -359,6 +359,7 @@ from flask import render_template
 import os
 
 import random
+import time
 
 @app.route("/foto")
 def foto():
@@ -375,7 +376,22 @@ def foto():
         )
     ]
 
-    immagine = random.choice(immagini)
+    if not immagini:
+        immagine = None
+
+    else:
+
+        ciclo = int(time.time() / 5)
+
+        if ciclo % 2 == 0:
+
+            immagine = random.choice(
+                immagini
+            )
+
+        else:
+
+            immagine = None
 
     return render_template(
         "foto.html",
