@@ -358,6 +358,8 @@ def ticker_admin():
 from flask import render_template
 import os
 
+import random
+
 @app.route("/foto")
 def foto():
 
@@ -366,29 +368,19 @@ def foto():
         "foto"
     )
 
-    immagini = []
+    immagini = [
+        f for f in os.listdir(cartella)
+        if f.lower().endswith(
+            (".jpg", ".jpeg", ".png", ".webp")
+        )
+    ]
 
-    if os.path.exists(cartella):
-
-        for file in sorted(
-            os.listdir(cartella)
-        ):
-
-            if file.lower().endswith(
-                (
-                    ".jpg",
-                    ".jpeg",
-                    ".png",
-                    ".webp"
-                )
-            ):
-                immagini.append(file)
+    immagine = random.choice(immagini)
 
     return render_template(
         "foto.html",
-        immagini=immagini
+        immagine=immagine
     )
-
 
 
 if __name__ == "__main__":
