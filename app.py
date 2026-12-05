@@ -387,13 +387,15 @@ def foto():
 
     else:
 
-        # ciclo di 4 secondi
-        ciclo = int(time.time() / 4)
+        # ciclo di 10 secondi
 
-        # 4 secondi foto
+        ciclo = int(time.time() / 10)
+
+        # 10 secondi foto
+
         # 40 secondi vuoto
 
-        if ciclo % 11 == 0:
+        if ciclo % 5 == 0:
 
             immagine = random.choice(
                 immagini
